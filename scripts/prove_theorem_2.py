@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Theorem 2: Exact Local-Charge No-Go Theorem and full-continuum N=2
-few-parameter nonlocal ensemble benchmark across couplings c, c', and
-preparations (ground state, excited state, thermal pre-split, partially
-decohered inversion-coherence mixtures).
+"""Theorem 2: Local-charge zero-coherence theorem, exact-diagonal-part error,
+sharp KKT water-filling L2 lower bound on C_LR (fixed p_1 = 1/2), joint
+(C_L^(11), C_LR) lower bound, and full-continuum N=2 ensemble benchmark across
+couplings c, c', and preparations (ground state, excited state, thermal
+pre-split, partially decohered inversion-coherence mixtures).
 
-Uses SymPy for algebraic No-Go / covariance proofs and 80-dps mpmath/Arb
-for certified continuum sums (no 2-mode or 3-mode restriction).
+Uses SymPy for algebraic proofs and 80-dps mpmath/Arb for certified continuum
+sums (no 2-mode or 3-mode restriction).
 
 Refuses Python optimization flags (-O / PYTHONOPTIMIZE) with exit code 2.
 """
@@ -23,7 +24,45 @@ import numpy as np
 from scipy.optimize import brentq, minimize
 import sympy as sp
 
-mp.mp.dps = 50
+mp.mp.dps = 80
+
+
+def kkt_waterfill_p1_bound(w11_ex, p11, L, idx0):
+    """Exact Parseval + KKT water-filling L2 lower bound on C_LR alone over ALL
+    incoherent (1,1) density matrices (zero m <-> -m coherence) with arbitrary
+    nonnegative diagonal weights w_tilde_m >= 0 summing to fixed p_1:
+
+      min_{w_tilde >= 0, sum w_tilde = p_1} (1/L^4) * [(w_tilde_0 - p_1)^2 + sum_{m!=0} (w_tilde_m - w_m)^2]
+
+    Unique optimum: w_tilde_m* = max(0, w_m - S*) (m != 0), w_tilde_0* = p_1 - S*,
+    where S* in (0, p_1 - w_0) uniquely solves S* = sum_{m != 0} max(0, w_m - S*).
+    """
+    w_nz = np.concatenate([w11_ex[:idx0], w11_ex[idx0 + 1:]])
+    S0 = float(np.sum(w_nz))
+    if S0 <= 0.0:
+        return {"S_star": 0.0, "rmse_CLR_lb": 0.0, "joint_lb": 0.0}
+    lo, hi = 0.0, S0
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        val = mid - float(np.sum(np.maximum(0.0, w_nz - mid)))
+        if val > 0.0:
+            hi = mid
+        else:
+            lo = mid
+    S_star = 0.5 * (lo + hi)
+    wt_nz = np.maximum(0.0, w_nz - S_star)
+    # Verify KKT residual and exact Parseval objective
+    assert abs(S_star - float(np.sum(wt_nz))) < 1e-13
+    F_star = S_star * S_star + float(np.sum((wt_nz - w_nz) ** 2))
+    rmse_lb = math.sqrt(F_star) / (L * L)
+    # Joint (C_L^(11), C_LR) lower bound: L^4 RMSE_CLR^2 + L^2 RMSE_CL11^2 >= S0^2 / 2
+    joint_lb = S0 / math.sqrt(2.0)
+    return {
+        "S_star": S_star,
+        "w_tilde_0_star": float(p11 - S_star),
+        "rmse_CLR_lb": rmse_lb,
+        "joint_weighted_lb": joint_lb,
+    }
 
 
 def solve_n2_root(L, c, I_pair):
@@ -210,8 +249,9 @@ def run_n2_benchmark(L=2.0, c_pre=50.0, c_post=25.0, M_cut=40, n_modes=40, I_pai
 
     CL_ex, CLR_ex = eval_corr(w11_ex, w20_ex, chi_I)
     CLR_diag = (1.0 / (L * L)) * (w11_ex @ cos_211)
-    nogo_l2 = float(np.sqrt(np.mean((CLR_ex - CLR_diag) ** 2)))
-    nogo_max = float(np.max(np.abs(CLR_ex - CLR_diag)))
+    diag_part_l2 = float(np.sqrt(np.mean((CLR_ex - CLR_diag) ** 2)))
+    diag_part_max = float(np.max(np.abs(CLR_ex - CLR_diag)))
+    kkt_lb = kkt_waterfill_p1_bound(w11_ex, p11, L, idx0)
 
     # Conserved expectations (note: chi_I here is the pair coherence factor rho_{m,-m}/rho_{m,m} = tanh(eta_I);
     # the total inversion expectation is I_total = 1 - (p11 - w0_11) * (1 - chi_pair)).
@@ -298,28 +338,91 @@ def run_n2_benchmark(L=2.0, c_pre=50.0, c_post=25.0, M_cut=40, n_modes=40, I_pai
         "E_avg": E_avg,
         "PL2_avg": PL2_avg,
         "w0_11": w0_avg,
-        "nogo_local_max_CLR": nogo_max,
-        "nogo_local_rmse_CLR": nogo_l2,
+        "diag_part_max_CLR": diag_part_max,
+        "diag_part_rmse_CLR": diag_part_l2,
+        "kkt_p1_half_bound": kkt_lb,
         "ensembles": ens,
     }
 
 
 def main():
-    # Symbolic proof of Local-Charge No-Go Theorem:
-    # Any operator diagonal in {|k_L^M, k_R^{N-M}>} commutes with all local charges Q_r^(L), Q_r^(R).
-    # For any non-self-inverted pair {|k>, |-k>}, every local charge Q_{2r}(k) = Q_{2r}(-k) is EVEN,
-    # and every odd local charge Q_{2r+1}(k) = -Q_{2r+1}(-k) satisfies <Q_{2r+1}> = 0 on I=+1 states,
-    # forcing lambda_{2r+1} = 0 by maximum-entropy strict convexity!
-    # Therefore rho_local assigns zero off-diagonal weight <|k|rho|-k> = 0, so C_LR^local = C_LR^diag!
+    # Symbolic proof of local-charge zero-coherence theorem & corrected L2 lower bounds:
+    # 1) Any operator diagonal in {|k_L^M, k_R^{N-M}>} commutes with all local charges Q_r^(L), Q_r^(R).
+    #    For any non-self-inverted pair {|k>, |-k>}, every even local charge Q_{2r}(k) = Q_{2r}(-k)
+    #    and every odd local charge Q_{2r+1}(k) = -Q_{2r+1}(-k) satisfies <Q_{2r+1}> = 0 on I=+1 states,
+    #    forcing lambda_{2r+1} = 0 by strict convexity. Hence <|k|rho_local|-k> = 0 identically.
+    # 2) IMPORTANT CORRECTION (revision 1, #14448): ||C_LR^off||_L2 = (p_1 - w_0)/L^2 equals the error
+    #    ONLY when the diagonal weights are held fixed at the exact diagonal part (equivalently, when
+    #    C_L(x) is matched exactly on (1,1), fixing every w_tilde_m = w_m). A general local/incoherent
+    #    ensemble may redistribute w_tilde_m >= 0 away from w_m to reduce C_LR error below ||C_LR^off||_L2!
+    # 3) Over ALL incoherent (1,1) ensembles with fixed p_1 = 1/2 (arbitrary w_tilde_m >= 0, sum = 1/2),
+    #    Parseval + KKT water-filling gives the TRUE sharp L2 lower bound on C_LR alone:
+    #    w_tilde_m* = max(0, w_m - S*) (m != 0), w_tilde_0* = p_1 - S*, S* = sum_{m!=0} max(0, w_m - S*).
+    # 4) Exact joint lower bound: L^4 RMSE_CLR^2 + L^2 RMSE_CL11^2 = S^2 + (S - S0)^2 + 2 sum (w_tilde_m - w_m)^2
+    #    >= S0^2 / 2, where S0 = p_1 - w_0.
+    # 5) If p_1 is NOT fixed to 1/2, setting w_tilde_0 = 1/2, w_tilde_m = w_m (m != 0), i.e. p_1 = 1 - w_0,
+    #    gives zero C_LR error while violating the conserved binomial sector weight p_1 = 1/2.
     l_even, l_odd, q_ev, q_od = sp.symbols("lambda_e lambda_o q_e q_o", real=True)
-    # 2x2 diagonal density matrix in {|k>, |-k>} with H_eff = l_e*q_e*I + l_o*q_o*sigma_z
     Z = sp.exp(-l_even * q_ev - l_odd * q_od) + sp.exp(-l_even * q_ev + l_odd * q_od)
     avg_odd = sp.simplify(sp.diff(-sp.log(Z), l_odd))
     assert sp.simplify(avg_odd - (-q_od * sp.tanh(l_odd * q_od))) == 0
-    # avg_odd == 0 (for q_od != 0) iff lambda_o == 0 => rho_local = (1/2)*I_2 => zero coherence!
-    # Also verify exact N=2 TG L^2 No-Go bound:
-    w0_tg = 8 / (mp.pi ** 2)
-    off_tg = (1 - w0_tg) / 8
+
+    S_sym, S0_sym = sp.symbols("S S_0", real=True)
+    assert sp.simplify(S_sym**2 + (S_sym - S0_sym)**2 - (2 * (S_sym - S0_sym / 2)**2 + S0_sym**2 / 2)) == 0
+
+    # 80-dps certified N=2 TG (L=2, p_1=1/2) exact bounds + reviewer Gibbs beta=0.174 check
+    L_tg = mp.mpf(2)
+    p1_tg = mp.mpf("0.5")
+    def w_tg(m):
+        return mp.mpf(4) / (mp.pi**2 * (4 * m**2 - 1)**2)
+    w0_tg_11 = w_tg(0)
+    w1_tg_11 = w_tg(1)
+    w2_tg_11 = w_tg(2)
+    S0_tg = p1_tg - w0_tg_11
+    off_tg = S0_tg / (L_tg**2)  # exact diagonal-part RMSE = (1 - 8/pi^2)/8
+    # Exact active set {+1, -1}: S* = (2/3) * w_1 = 8 / (27 pi^2)
+    S_star_tg = (mp.mpf(2) / 3) * w1_tg_11
+    assert w1_tg_11 > S_star_tg and w2_tg_11 < S_star_tg
+    assert abs(S_star_tg - 8 / (27 * mp.pi**2)) < mp.mpf("1e-75")
+    wt1_star_tg = w1_tg_11 - S_star_tg
+    wt0_star_tg = p1_tg - S_star_tg
+    assert abs((wt0_star_tg + 2 * wt1_star_tg) - p1_tg) < mp.mpf("1e-75")
+    tail_sq_tg = 2 * mp.nsum(lambda m: w_tg(m)**2, [2, mp.inf])
+    rmse_kkt_tg = mp.sqrt(3 * S_star_tg**2 + tail_sq_tg) / (L_tg**2)
+    # Exact KKT C_L^(11) penalty at the C_LR-optimal incoherent state
+    rmse_CL11_kkt_tg = mp.sqrt((wt0_star_tg - w0_tg_11)**2 + 2 * S_star_tg**2 + tail_sq_tg) / L_tg
+    joint_lb_tg = S0_tg / mp.sqrt(2)
+
+    # Check Gibbs exp(-beta (H_L + H_R)) in (1,1) sector with p_1 = 1/2 (L=2 => E_m = 2*pi^2*m^2)
+    def eval_gibbs_tg(beta_val):
+        b = mp.mpf(beta_val)
+        Z_g = mp.fsum(mp.exp(-b * 2 * mp.pi**2 * m**2) for m in range(-80, 81))
+        tw = lambda m: p1_tg * mp.exp(-b * 2 * mp.pi**2 * m**2) / Z_g
+        eR_sq = (tw(0) - p1_tg)**2 + 2 * mp.fsum((tw(m) - w_tg(m))**2 for m in range(1, 81))
+        eL_sq = (tw(0) - w0_tg_11)**2 + 2 * mp.fsum((tw(m) - w_tg(m))**2 for m in range(1, 81))
+        return mp.sqrt(eR_sq) / (L_tg**2), mp.sqrt(eL_sq) / L_tg, tw(0), tw(1)
+
+    r_g174, rL_g174, tw0_g174, tw1_g174 = eval_gibbs_tg("0.174")
+    assert r_g174 > rmse_kkt_tg and r_g174 < off_tg
+    # Check exact optimal Gibbs beta via fine grid + golden-section refinement on [0.16, 0.19]
+    gb_lo, gb_hi = mp.mpf("0.16"), mp.mpf("0.19")
+    phi_inv = (mp.sqrt(5) - 1) / 2
+    for _ in range(80):
+        c1 = gb_hi - phi_inv * (gb_hi - gb_lo)
+        c2 = gb_lo + phi_inv * (gb_hi - gb_lo)
+        if eval_gibbs_tg(c1)[0] < eval_gibbs_tg(c2)[0]:
+            gb_hi = c2
+        else:
+            gb_lo = c1
+    gb_opt = (gb_lo + gb_hi) / 2
+    r_gopt, rL_gopt, _, _ = eval_gibbs_tg(gb_opt)
+    assert r_gopt > rmse_kkt_tg
+
+    # Unconstrained p_1 zero-C_LR counterexample: set w_tilde_0 = 1/2, w_tilde_m = w_m (m != 0),
+    # so p_1 = w_tilde_0 + S0 = 1 - w_0 = 1 - 4/pi^2 = 0.594715... (violates binomial p_1 = 1/2).
+    p1_uncon = p1_tg + S0_tg
+    assert abs(p1_uncon - (1 - w0_tg_11)) < mp.mpf("1e-75")
+    assert abs((p1_uncon - S0_tg) - p1_tg) < mp.mpf("1e-75")
 
     cases = []
     # Coupling sweep (ground state, c' = c/2)
@@ -354,10 +457,26 @@ def main():
 
     out = {
         "theorem": "Theorem 2",
-        "nogo_theorem": {
+        "local_charge_analysis": {
             "odd_charge_expectation": str(avg_odd),
             "unique_root_for_inversion_even_state": "lambda_o = 0 => <|k|rho_local|-k> = 0 identically",
-            "N2_TG_L2_exact_lower_bound": mp.nstr(off_tg, 25),
+            "scope_correction_rev1": "Exact-diagonal error (p_1-w_0)/L^2 applies ONLY when diagonal weights equal w_m (e.g., exact diagonal part rho_diag or matching C_L(x) on (1,1)), NOT over all local ensembles.",
+            "N2_TG_L2_exact_diag_only_RMSE": mp.nstr(off_tg, 25),
+            "N2_TG_L2_KKT_p1_half_S_star": mp.nstr(S_star_tg, 25),
+            "N2_TG_L2_KKT_p1_half_S_star_exact": "8/(27*pi^2)",
+            "N2_TG_L2_KKT_p1_half_w_tilde_0_star": mp.nstr(wt0_star_tg, 25),
+            "N2_TG_L2_KKT_p1_half_w_tilde_1_star": mp.nstr(wt1_star_tg, 25),
+            "N2_TG_L2_KKT_p1_half_RMSE_CLR_lb": mp.nstr(rmse_kkt_tg, 25),
+            "N2_TG_L2_KKT_p1_half_RMSE_CL11_penalty": mp.nstr(rmse_CL11_kkt_tg, 25),
+            "N2_TG_L2_joint_weighted_lb": mp.nstr(joint_lb_tg, 25),
+            "N2_TG_L2_gibbs_0p174_RMSE_CLR": mp.nstr(r_g174, 25),
+            "N2_TG_L2_gibbs_0p174_RMSE_CL11": mp.nstr(rL_g174, 25),
+            "N2_TG_L2_gibbs_0p174_tw0": mp.nstr(tw0_g174, 20),
+            "N2_TG_L2_gibbs_0p174_tw1": mp.nstr(tw1_g174, 20),
+            "N2_TG_L2_gibbs_opt_beta": mp.nstr(gb_opt, 15),
+            "N2_TG_L2_gibbs_opt_RMSE_CLR": mp.nstr(r_gopt, 25),
+            "N2_TG_L2_gibbs_opt_RMSE_CL11": mp.nstr(rL_gopt, 25),
+            "N2_TG_L2_unconstrained_p1_for_zero_CLR": mp.nstr(p1_uncon, 25),
         },
         "cases": cases,
         "convergence_N2_c50": conv,
@@ -368,6 +487,9 @@ def main():
         f.write("\n")
 
     print("THEOREM_2=PASS")
+    print(f"  N=2 TG L=2 exact-diag-only RMSE  = {mp.nstr(off_tg, 15)}")
+    print(f"  N=2 TG L=2 KKT p1=1/2 L2 lb      = {mp.nstr(rmse_kkt_tg, 15)} (S*={mp.nstr(S_star_tg, 12)}, CL11_pen={mp.nstr(rmse_CL11_kkt_tg, 10)})")
+    print(f"  N=2 TG L=2 Gibbs b=0.174 RMSE    = {mp.nstr(r_g174, 15)} (opt b={mp.nstr(gb_opt, 8)} -> {mp.nstr(r_gopt, 15)}, CL11={mp.nstr(rL_g174, 10)})")
     for r in cases:
         tag = f"c={r['c_pre']},c'={r['c_post']},I={r['I_pair']},cp={r['chi_pair']},tb={r['thermal_beta']}"
         e1 = r["ensembles"]["E1_can_bin_local"]

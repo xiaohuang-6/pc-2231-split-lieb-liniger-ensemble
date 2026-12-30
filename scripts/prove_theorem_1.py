@@ -10,7 +10,7 @@ Covers:
        <H_fin> and <P_L^2>, and exact divergence of <Q_{2r}> (r >= 2) and <H_L H_R>.
   (1C) Exact N=2 Tonks-Girardeau closed-form correlation offset (1 - 4/pi^2)/8,
        exact vanishing of M=2 TG f_{k,-k}(0) = 0 (proving C_LR^I(0) = 0 for N=3 TG),
-       and exact local-charge No-Go theorem for nonlocal interference correlations.
+       and exact-diagonal-part interference offset for nonlocal correlations.
   (1D) Exact symbolic verification of 1712.08790 Eq. (292) TL beta_eff = 2/(rho0 g)
        and 1611.02900 Eqs. (9), (14), (25) two-oscillator EP formulas.
 

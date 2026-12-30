@@ -12,7 +12,7 @@
       "CLR_0": 0.167822650476, "CLR_half": 0.164417662067,
       "CLR_diag_half": 0.163089459547, "CLR_I_half": 0.00132820251947, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00115598380895, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00132820251947, "nogo_local_rmse_CLR": 0.00124068488004,
+      "diag_part_max_CLR": 0.00132820251947, "diag_part_rmse_CLR": 0.00124068488004,
       "ensembles": {
         "E0_CE_local": {"params": [0.617893866393], "max_dCL": 0.00301605681832, "rmse_CL": 0.00206797706266, "max_dCLR": 0.0356568935914, "rmse_CLR": 0.034381586687},
         "E1_can_bin_local": {"params": [0.538090249424], "max_dCL": 0.00340511613469, "rmse_CL": 0.00185519170576, "max_dCLR": 0.00339281524927, "rmse_CLR": 0.00227831820523},
@@ -37,7 +37,7 @@
       "CLR_0": 0.167737372864, "CLR_half": 0.162741422588,
       "CLR_diag_half": 0.161329833801, "CLR_I_half": 0.00141158878679, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.0010707061971, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00141158878679, "nogo_local_rmse_CLR": 0.00123921961239,
+      "diag_part_max_CLR": 0.00141158878679, "diag_part_rmse_CLR": 0.00123921961239,
       "ensembles": {
         "E0_CE_local": {"params": [0.633313230415], "max_dCL": 0.00294703457716, "rmse_CL": 0.00195906090965, "max_dCLR": 0.0183371306714, "rmse_CLR": 0.0169780752367},
         "E1_can_bin_local": {"params": [0.536504144159], "max_dCL": 0.00244872262627, "rmse_CL": 0.00132566302514, "max_dCLR": 0.00298430831043, "rmse_CLR": 0.00187180917341},
@@ -62,7 +62,7 @@
       "CLR_0": 0.167804016613, "CLR_half": 0.16444250499,
       "CLR_diag_half": 0.163133902377, "CLR_I_half": 0.00130860261325, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00113994911332, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00130860261325, "nogo_local_rmse_CLR": 0.00122434271016,
+      "diag_part_max_CLR": 0.00130860261325, "diag_part_rmse_CLR": 0.00122434271016,
       "ensembles": {
         "E0_CE_local": {"params": [0.61868430216], "max_dCL": 0.00292611290436, "rmse_CL": 0.0020118286975, "max_dCLR": 0.0357030087425, "rmse_CLR": 0.034454482436},
         "E1_can_bin_local": {"params": [0.538657160955], "max_dCL": 0.00348228708696, "rmse_CL": 0.0019016660478, "max_dCLR": 0.0033919322411, "rmse_CLR": 0.00228341292935},
@@ -87,7 +87,7 @@
       "CLR_0": 0.169506962026, "CLR_half": 0.16041287156,
       "CLR_diag_half": 0.156679676725, "CLR_I_half": 0.00373319483475, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00284029535916, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00373319483475, "nogo_local_rmse_CLR": 0.00328422555289,
+      "diag_part_max_CLR": 0.00373319483475, "diag_part_rmse_CLR": 0.00328422555289,
       "ensembles": {
         "E0_CE_local": {"params": [0.431866164006], "max_dCL": 0.00164591081902, "rmse_CL": 0.000995744849088, "max_dCLR": 0.0319187201523, "rmse_CLR": 0.0295935683567},
         "E1_can_bin_local": {"params": [0.406860705837], "max_dCL": 0.0101727062004, "rmse_CL": 0.00551006936289, "max_dCLR": 0.00966765346665, "rmse_CLR": 0.00651942010437},
@@ -112,7 +112,7 @@
       "CLR_0": 0.216432876444, "CLR_half": 0.00498228158428,
       "CLR_diag_half": -0.0527504190325, "CLR_I_half": 0.0577327006168, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.049766209777, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.0577327006168, "nogo_local_rmse_CLR": 0.0537045892185,
+      "diag_part_max_CLR": 0.0577327006168, "diag_part_rmse_CLR": 0.0537045892185,
       "ensembles": {
         "E0_CE_local": {"params": [0.0840260409373], "max_dCL": 0.298487062954, "rmse_CL": 0.156102950449, "max_dCLR": 0.072103762717, "rmse_CLR": 0.0475978865847},
         "E1_can_bin_local": {"params": [0.0860502790698], "max_dCL": 0.286612074215, "rmse_CL": 0.149334863838, "max_dCLR": 0.056393343683, "rmse_CLR": 0.0420783724099},
@@ -137,7 +137,7 @@
       "CLR_0": 0.167244658571, "CLR_half": 0.163753560807,
       "CLR_diag_half": 0.163089459547, "CLR_I_half": 0.000664101259734, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.000577991904476, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.000664101259734, "nogo_local_rmse_CLR": 0.000620342440021,
+      "diag_part_max_CLR": 0.000664101259734, "diag_part_rmse_CLR": 0.000620342440021,
       "ensembles": {
         "E0_CE_local": {"params": [0.617893866393], "max_dCL": 0.00301605681832, "rmse_CL": 0.00206797706266, "max_dCLR": 0.0350789016869, "rmse_CLR": 0.0337624119831},
         "E1_can_bin_local": {"params": [0.538090249424], "max_dCL": 0.00340511613469, "rmse_CL": 0.00185519170576, "max_dCLR": 0.00272871398954, "rmse_CLR": 0.00170142787707},
@@ -162,7 +162,7 @@
       "CLR_0": 0.16804071544, "CLR_half": 0.163702251846,
       "CLR_diag_half": 0.162121024836, "CLR_I_half": 0.00158122700909, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00137404877285, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00158122700909, "nogo_local_rmse_CLR": 0.00147603520794,
+      "diag_part_max_CLR": 0.00158122700909, "diag_part_rmse_CLR": 0.00147603520794,
       "ensembles": {
         "E0_CE_local": {"params": [0.567733579688], "max_dCL": 0.00316302776347, "rmse_CL": 0.00216509618405, "max_dCLR": 0.0372610090366, "rmse_CLR": 0.0360508137427},
         "E1_can_bin_local": {"params": [0.512374197213], "max_dCL": 0.00352976979005, "rmse_CL": 0.00192295286871, "max_dCLR": 0.00390985637285, "rmse_CLR": 0.00272784813128},
@@ -187,7 +187,7 @@
       "CLR_0": 0.188920886618, "CLR_half": 0.179423692029,
       "CLR_diag_half": 0.177403088544, "CLR_I_half": 0.00200963047752, "CLR_S_half": 9.56539592063e-06, "CLR_SI_half": 1.40761120753e-06, "CLR_acc_half": 0,
       "CLR_I_0": 0.00141202017251, "CLR_S_0": 8.96195356797e-06,
-      "nogo_local_max_CLR": 0.00202060348465, "nogo_local_rmse_CLR": 0.0017221533359,
+      "diag_part_max_CLR": 0.00202060348465, "diag_part_rmse_CLR": 0.0017221533359,
       "ensembles": {
         "E0_CE_local": {"params": [0.888225529877], "max_dCL": 0.00358563126442, "rmse_CL": 0.00267445724772, "max_dCLR": 0.030178337968, "rmse_CLR": 0.0285555869826},
         "E1_can_bin_local": {"params": [0.795230583008], "max_dCL": 0.0056565687336, "rmse_CL": 0.0029039063492, "max_dCLR": 0.00713805119875, "rmse_CLR": 0.0042379629247},
@@ -212,7 +212,7 @@
       "CLR_0": 0.18888988635, "CLR_half": 0.179482781324,
       "CLR_diag_half": 0.177488457131, "CLR_I_half": 0.00198359756016, "CLR_S_half": 9.4604308053e-06, "CLR_SI_half": 1.26620143676e-06, "CLR_acc_half": 0,
       "CLR_I_0": 0.00139729081367, "CLR_S_0": 8.55747137123e-06,
-      "nogo_local_max_CLR": 0.00199432419241, "nogo_local_rmse_CLR": 0.0016984446944,
+      "diag_part_max_CLR": 0.00199432419241, "diag_part_rmse_CLR": 0.0016984446944,
       "ensembles": {
         "E0_CE_local": {"params": [0.883642087909], "max_dCL": 0.00316499533342, "rmse_CL": 0.00237782940172, "max_dCLR": 0.0305715538619, "rmse_CLR": 0.029103954605},
         "E1_can_bin_local": {"params": [0.792964499894], "max_dCL": 0.00620067303017, "rmse_CL": 0.00323788293454, "max_dCLR": 0.00739449620477, "rmse_CLR": 0.00442402643676},
@@ -237,7 +237,7 @@
       "CLR_0": 0.188651982202, "CLR_half": 0.173943634092,
       "CLR_diag_half": 0.171659078264, "CLR_I_half": 0.00227100914394, "CLR_S_half": 7.81537982431e-06, "CLR_SI_half": 5.73130456539e-06, "CLR_acc_half": 0,
       "CLR_I_0": 0.00116563774328, "CLR_S_0": 2.30639356008e-06,
-      "nogo_local_max_CLR": 0.00228455582833, "nogo_local_rmse_CLR": 0.00172980720789,
+      "diag_part_max_CLR": 0.00228455582833, "diag_part_rmse_CLR": 0.00172980720789,
       "ensembles": {
         "E0_CE_local": {"params": [0.823139361874], "max_dCL": 0.00176216256791, "rmse_CL": 0.00125857607996, "max_dCLR": 0.0124400835917, "rmse_CLR": 0.0108784469685},
         "E1_can_bin_local": {"params": [0.762290027865], "max_dCL": 0.00402590681765, "rmse_CL": 0.00205345168784, "max_dCLR": 0.00610222784663, "rmse_CLR": 0.00349953620149},
@@ -262,7 +262,7 @@
       "CLR_0": 0.188881328879, "CLR_half": 0.179472054691,
       "CLR_diag_half": 0.177488457131, "CLR_I_half": 0.00198359756016, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00139729081367, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00198359756016, "nogo_local_rmse_CLR": 0.00168962313479,
+      "diag_part_max_CLR": 0.00198359756016, "diag_part_rmse_CLR": 0.00168962313479,
       "ensembles": {
         "E0_CE_local": {"params": [0.883642087909], "max_dCL": 0.00316499533342, "rmse_CL": 0.00237782940172, "max_dCLR": 0.0305629963906, "rmse_CLR": 0.0290951026644},
         "E1_can_bin_local": {"params": [0.792964499894], "max_dCL": 0.00620067303017, "rmse_CL": 0.00323788293454, "max_dCLR": 0.00738376957253, "rmse_CLR": 0.0044161802946},
@@ -287,7 +287,7 @@
       "CLR_0": 0.188191240943, "CLR_half": 0.178490349443,
       "CLR_diag_half": 0.177488457131, "CLR_I_half": 0.000991798780082, "CLR_S_half": 9.4604308053e-06, "CLR_SI_half": 6.33100718379e-07, "CLR_acc_half": 0,
       "CLR_I_0": 0.000698645406835, "CLR_S_0": 8.55747137123e-06,
-      "nogo_local_max_CLR": 0.00100189231161, "nogo_local_rmse_CLR": 0.000853590335733,
+      "diag_part_max_CLR": 0.00100189231161, "diag_part_rmse_CLR": 0.000853590335733,
       "ensembles": {
         "E0_CE_local": {"params": [0.883642087909], "max_dCL": 0.00316499533342, "rmse_CL": 0.00237782940172, "max_dCLR": 0.0298729084551, "rmse_CLR": 0.0282666570614},
         "E1_can_bin_local": {"params": [0.792964499894], "max_dCL": 0.00620067303017, "rmse_CL": 0.00323788293454, "max_dCLR": 0.00640206432397, "rmse_CLR": 0.00366156046584},
@@ -312,7 +312,7 @@
       "CLR_0": 0.201362819084, "CLR_half": 0.184536301636,
       "CLR_diag_half": 0.182025467898, "CLR_I_half": 0.00251083373835, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00136376766228, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00251083373835, "nogo_local_rmse_CLR": 0.00194970844682,
+      "diag_part_max_CLR": 0.00251083373835, "diag_part_rmse_CLR": 0.00194970844682,
       "ensembles": {
         "E0_CE_local": {"params": [1.13120160896], "max_dCL": 0.00278221167651, "rmse_CL": 0.00179647604204, "max_dCLR": 0.0249288275352, "rmse_CLR": 0.0224513185378},
         "E1_can_bin_local": {"params": [1.03924260659], "max_dCL": 0.00907684928924, "rmse_CL": 0.00465362794509, "max_dCLR": 0.0116541093136, "rmse_CLR": 0.00675529164442},
@@ -337,7 +337,7 @@
       "CLR_0": 0.201019294983, "CLR_half": 0.173246378091,
       "CLR_diag_half": 0.170178545104, "CLR_I_half": 0.0030678329866, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.00102024356155, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.0030678329866, "nogo_local_rmse_CLR": 0.00209253819975,
+      "diag_part_max_CLR": 0.0030678329866, "diag_part_rmse_CLR": 0.00209253819975,
       "ensembles": {
         "E0_CE_local": {"params": [0.963826738308], "max_dCL": 0.00373819384375, "rmse_CL": 0.00175250843628, "max_dCLR": 0.0112421133735, "rmse_CLR": 0.00735131386256},
         "E1_can_bin_local": {"params": [0.941140162626], "max_dCL": 0.0063148791011, "rmse_CL": 0.003231328774, "max_dCLR": 0.00986734317201, "rmse_CLR": 0.00570328832649},
@@ -362,7 +362,7 @@
       "CLR_0": 0.201354223261, "CLR_half": 0.184587960009,
       "CLR_diag_half": 0.182065765015, "CLR_I_half": 0.00252219499402, "CLR_S_half": 0, "CLR_SI_half": 0, "CLR_acc_half": 0,
       "CLR_I_0": 0.001379940329, "CLR_S_0": 0,
-      "nogo_local_max_CLR": 0.00252219499402, "nogo_local_rmse_CLR": 0.00195783267507,
+      "diag_part_max_CLR": 0.00252219499402, "diag_part_rmse_CLR": 0.00195783267507,
       "ensembles": {
         "E0_CE_local": {"params": [1.11680491561], "max_dCL": 0.00228831289681, "rmse_CL": 0.00134760862638, "max_dCLR": 0.0264638038976, "rmse_CLR": 0.0235953006015},
         "E1_can_bin_local": {"params": [1.02897004523], "max_dCL": 0.0106572308294, "rmse_CL": 0.00557006065801, "max_dCLR": 0.0126194217724, "rmse_CLR": 0.00734110890495},
@@ -387,7 +387,7 @@
       "CLR_0": 0.209529934156, "CLR_half": 0.184815115721,
       "CLR_diag_half": 0.181909904312, "CLR_I_half": 0.00287381226679, "CLR_S_half": 1.81224335763e-05, "CLR_SI_half": 1.32767090778e-05, "CLR_acc_half": 0,
       "CLR_I_0": 0.0011795872752, "CLR_S_0": 2.04013910455e-05,
-      "nogo_local_max_CLR": 0.00290521140944, "nogo_local_rmse_CLR": 0.00207626434719,
+      "diag_part_max_CLR": 0.00290521140944, "diag_part_rmse_CLR": 0.00207626434719,
       "ensembles": {
         "E0_CE_local": {"params": [1.35695546595], "max_dCL": 0.0026440003772, "rmse_CL": 0.00146440448372, "max_dCLR": 0.022015815993, "rmse_CLR": 0.0174905695188},
         "E1_can_bin_local": {"params": [1.27311929497], "max_dCL": 0.0116814274507, "rmse_CL": 0.00597914299911, "max_dCLR": 0.0152618777106, "rmse_CLR": 0.0087722516487},
@@ -412,7 +412,7 @@
       "CLR_0": 0.209160696928, "CLR_half": 0.168003392486,
       "CLR_diag_half": 0.164164864822, "CLR_I_half": 0.00370570184192, "CLR_S_half": 7.55719653225e-05, "CLR_SI_half": 5.72538559402e-05, "CLR_acc_half": 0,
       "CLR_I_0": 0.000825763448909, "CLR_S_0": 4.98799029951e-06,
-      "nogo_local_max_CLR": 0.00383852766319, "nogo_local_rmse_CLR": 0.00239869748897,
+      "diag_part_max_CLR": 0.00383852766319, "diag_part_rmse_CLR": 0.00239869748897,
       "ensembles": {
         "E0_CE_local": {"params": [1.08974466881], "max_dCL": 0.00898863805963, "rmse_CL": 0.00470507010872, "max_dCLR": 0.0130402065633, "rmse_CLR": 0.00743399835163},
         "E1_can_bin_local": {"params": [1.09704939669], "max_dCL": 0.00797811083738, "rmse_CL": 0.00409871886593, "max_dCLR": 0.0130179394388, "rmse_CLR": 0.00752923303199},
@@ -437,7 +437,7 @@
       "CLR_0": 0.209543850883, "CLR_half": 0.184869448052,
       "CLR_diag_half": 0.181897678582, "CLR_I_half": 0.00293797523276, "CLR_S_half": 2.09516799354e-05, "CLR_SI_half": 1.28425577723e-05, "CLR_acc_half": 0,
       "CLR_I_0": 0.00122390733785, "CLR_S_0": 2.41129677994e-05,
-      "nogo_local_max_CLR": 0.00297176947047, "nogo_local_rmse_CLR": 0.00212649049754,
+      "diag_part_max_CLR": 0.00297176947047, "diag_part_rmse_CLR": 0.00212649049754,
       "ensembles": {
         "E0_CE_local": {"params": [1.33076136427], "max_dCL": 0.00535489054058, "rmse_CL": 0.00247452334825, "max_dCLR": 0.0247165573436, "rmse_CLR": 0.0193466388053},
         "E1_can_bin_local": {"params": [1.25080267132], "max_dCL": 0.0148906332819, "rmse_CL": 0.00779546622622, "max_dCLR": 0.0173325336047, "rmse_CLR": 0.00998502332349},
@@ -462,7 +462,7 @@
       "CLR_0": 0.209151902135, "CLR_half": 0.168424346214,
       "CLR_diag_half": 0.164528254114, "CLR_I_half": 0.00377783588132, "CLR_S_half": 6.16522289742e-05, "CLR_SI_half": 5.66039895099e-05, "CLR_acc_half": 0,
       "CLR_I_0": 0.000845274372559, "CLR_S_0": 1.07971842928e-05,
-      "nogo_local_max_CLR": 0.0038960920998, "nogo_local_rmse_CLR": 0.00242980167925,
+      "diag_part_max_CLR": 0.0038960920998, "diag_part_rmse_CLR": 0.00242980167925,
       "ensembles": {
         "E0_CE_local": {"params": [1.10520337173], "max_dCL": 0.00959694298588, "rmse_CL": 0.00496795009782, "max_dCLR": 0.0137043119763, "rmse_CLR": 0.00783903586392},
         "E1_can_bin_local": {"params": [1.10699519082], "max_dCL": 0.00932742002605, "rmse_CL": 0.00480636569024, "max_dCLR": 0.0136026483699, "rmse_CLR": 0.00780875670758},

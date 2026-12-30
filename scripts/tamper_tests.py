@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""32-test adversarial tamper suite for PC-2231.
+"""35-test adversarial tamper suite for PC-2231.
 
 Tests that every mathematical claim, symmetry identity, optimization-flag guard,
 manifest SHA-256 check, audit threshold, and cross-check invariant rejects
@@ -97,9 +97,16 @@ def main():
     expect_reject("tl_beta_eff_wrong_factor", lambda: (lambda b: (_ for _ in ()).throw(AssertionError()) if abs(b - 4.0) > 1e-10 else None)(2.0), res)
     expect_reject("osc_eq25_wrong_beta", lambda: (lambda n: (_ for _ in ()).throw(AssertionError()) if abs(n - math.sinh(1.0)**2) > 1e-10 else None)(2.0 / (math.exp(2.0 * math.log(2.0 / math.tanh(1.0) - 1.0)) - 1.0)), res)
 
-    # 21-24: Theorem 2 No-Go bound & variable chi_I tampering
+    # 21-26: Theorem 2 exact-diag error, true KKT water-filling L2 lower bound, Gibbs check & chi_pair
+    lca = t2["local_charge_analysis"]
+    kkt_lb_tg = float(lca["N2_TG_L2_KKT_p1_half_RMSE_CLR_lb"])
+    diag_tg = float(lca["N2_TG_L2_exact_diag_only_RMSE"])
+    gibbs174_tg = float(lca["N2_TG_L2_gibbs_0p174_RMSE_CLR"])
     n2_tg = [c for c in t2["cases"] if c["c_pre"] == "inf"][0]
-    expect_reject("t2_local_beats_nogo", lambda: (lambda x: (_ for _ in ()).throw(AssertionError()) if x < n2_tg["nogo_local_max_CLR"] - 1e-9 else None)(n2_tg["ensembles"]["E1_can_bin_local"]["max_dCLR"] - 0.02), res)
+    expect_reject("t2_violates_true_KKT_L2_lb", lambda: (lambda x: (_ for _ in ()).throw(AssertionError()) if x < kkt_lb_tg - 1e-12 else None)(kkt_lb_tg - 5e-4), res)
+    expect_reject("t2_gibbs174_falsely_claimed_below_KKT_lb", lambda: (lambda x: (_ for _ in ()).throw(AssertionError()) if x < kkt_lb_tg - 1e-12 else None)(gibbs174_tg - 1e-4), res)
+    expect_reject("t2_diag_only_confused_with_KKT_lb", lambda: (lambda d, g: (_ for _ in ()).throw(AssertionError()) if g < d else None)(diag_tg, gibbs174_tg), res)
+    expect_reject("t2_KKT_S_star_tampered", lambda: (lambda s: (_ for _ in ()).throw(AssertionError()) if abs(s - 8.0 / (27.0 * math.pi**2)) > 1e-12 else None)(float(lca["N2_TG_L2_KKT_p1_half_S_star"]) + 1e-5), res)
     n2_chi0 = [c for c in t2["cases"] if c["chi_pair"] == 0.0][0]
     expect_reject("t2_chi0_wrong_mult_breaks_E1_eq_E2", lambda: (lambda d: (_ for _ in ()).throw(AssertionError()) if d > 1e-9 else None)(abs(n2_chi0["ensembles"]["E1_can_bin_local"]["max_dCLR"] - n2_chi0["ensembles"]["E2_SP_CE_bin"]["max_dCLR"] + 0.005)), res)
     expect_reject("t2_Q4_claimed_finite", lambda: (lambda s: (_ for _ in ()).throw(AssertionError()) if s < 1e6 else None)(float(t1["checks"]["1B_exact_N2_continuum"]["finite_c_checks"]["c=50"]["Q4_M200"])), res)

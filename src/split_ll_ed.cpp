@@ -1007,14 +1007,14 @@ static void run_ed_case(const std::string& tag, int N, double L, double c_pre, d
         L_avg += w_ex[i] * std::log1p(st[i].E / E_unit);
     }
 
-    // No-Go local lower bound (exact diagonal part)
-    double nogo_max = 0.0, nogo_rmse = 0.0;
+    // Error of the exact diagonal part rho_diag only (fixed exact diagonal weights)
+    double diag_part_max = 0.0, diag_part_rmse = 0.0;
     for (int ix = 0; ix < nx; ++ix) {
         double d = std::fabs(CLR_ex[ix] - CLR_diag[ix]);
-        nogo_max = std::max(nogo_max, d);
-        nogo_rmse += d * d;
+        diag_part_max = std::max(diag_part_max, d);
+        diag_part_rmse += d * d;
     }
-    nogo_rmse = std::sqrt(nogo_rmse / double(nx));
+    diag_part_rmse = std::sqrt(diag_part_rmse / double(nx));
 
     bool proj_I = (I_avg > 1.0 - 1e-9);
     bool proj_S = (S_avg > 1.0 - 1e-9);
@@ -1073,7 +1073,7 @@ static void run_ed_case(const std::string& tag, int N, double L, double c_pre, d
         << ", \"CLR_S_half\": " << CLR_S[nx / 2] << ", \"CLR_SI_half\": " << CLR_SI[nx / 2]
         << ", \"CLR_acc_half\": " << CLR_acc[nx / 2] << ",\n";
     out << "      \"CLR_I_0\": " << CLR_I[0] << ", \"CLR_S_0\": " << CLR_S[0] << ",\n";
-    out << "      \"nogo_local_max_CLR\": " << nogo_max << ", \"nogo_local_rmse_CLR\": " << nogo_rmse << ",\n";
+    out << "      \"diag_part_max_CLR\": " << diag_part_max << ", \"diag_part_rmse_CLR\": " << diag_part_rmse << ",\n";
     out << "      \"ensembles\": {\n";
     emit_er("E0_CE_local", E0, false);
     emit_er("E1_can_bin_local", E1, false);

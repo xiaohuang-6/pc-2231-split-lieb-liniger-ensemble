@@ -850,13 +850,13 @@ static void run_case(const std::string& tag, int N, ld L, ld c_pre, ld c_post, i
         L_avg += wi * std::log1pl(st[i].E / E_unit);
     }
 
-    ld nogo_max = 0.0L, nogo_rmse = 0.0L;
+    ld diag_part_max = 0.0L, diag_part_rmse = 0.0L;
     for (int ix = 0; ix < nx; ++ix) {
         ld d = std::fabsl(CLR_ex[ix] - CLR_diag[ix]);
-        nogo_max = std::max(nogo_max, d);
-        nogo_rmse += d * d;
+        diag_part_max = std::max(diag_part_max, d);
+        diag_part_rmse += d * d;
     }
-    nogo_rmse = std::sqrtl(nogo_rmse / ld(nx));
+    diag_part_rmse = std::sqrtl(diag_part_rmse / ld(nx));
 
     bool proj_I = (I_avg > 1.0L - 1e-9L);
     bool proj_S = (S_avg > 1.0L - 1e-9L);
@@ -914,7 +914,7 @@ static void run_case(const std::string& tag, int N, ld L, ld c_pre, ld c_post, i
         << ", \"CLR_S_half\": " << CLR_S[nx / 2] << ", \"CLR_SI_half\": " << CLR_SI[nx / 2]
         << ", \"CLR_acc_half\": " << CLR_acc[nx / 2] << ",\n";
     out << "      \"CLR_I_at_0\": " << CLR_I[0] << ", \"CLR_S_at_0\": " << CLR_S[0] << ",\n";
-    out << "      \"nogo_local_max_CLR\": " << nogo_max << ", \"nogo_local_rmse_CLR\": " << nogo_rmse << ",\n";
+    out << "      \"diag_part_max_CLR\": " << diag_part_max << ", \"diag_part_rmse_CLR\": " << diag_part_rmse << ",\n";
     out << "      \"ensembles\": {\n";
     emit_er("E0_CE_local", E0, false);
     emit_er("E1_can_bin_local", E1, false);

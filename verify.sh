@@ -30,7 +30,7 @@ echo "=== [6/8] Cross-check & dynamic primary-source literature audit ==="
 "$PYTHON" -B scripts/verify_cross.py
 "$PYTHON" -B scripts/audit_literature.py
 
-echo "=== [7/8] 32-test adversarial tamper suite & SHA-256 manifest ==="
+echo "=== [7/8] 35-test adversarial tamper suite & SHA-256 manifest ==="
 "$PYTHON" -B scripts/check_manifest.py verify
 "$PYTHON" -B scripts/tamper_tests.py
 
