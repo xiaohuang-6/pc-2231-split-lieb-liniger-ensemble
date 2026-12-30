@@ -1,0 +1,108 @@
+{
+  "checks": {
+    "1A_symmetry_algebra": {
+      "Z2xZ2_projector_rank": 1,
+      "contact_factor_sym_sector": "1/2",
+      "energy_drop_c_equal": "I_2*c/2",
+      "energy_drop_c_half": "3*I_2*c/4",
+      "energy_drop_general": "I_2*(2*c - c_post)/2",
+      "exact": true,
+      "kinetic_factor": "1",
+      "mean_NL": "N/2",
+      "two_state_coherence_vs_eta": "tanh(eta)/2",
+      "var_NL": "N/4"
+    },
+    "1B_exact_N2_continuum": {
+      "CLR_offset_TG_L2": "1/8 - 1/pi**2",
+      "CLR_offset_TG_L2_num": "0.02367881635766222855612054",
+      "Q4_divergence_law": "sum_{|m|<=M} 2*q_m^4*w_m = 4*(c^2 cos^2(k0 L/2)/(L*norm))*M + O(1)",
+      "finite_c_checks": {
+        "c=1": {
+          "CLR_offset_exact": "0.000547416944991720530344549",
+          "E_11_HF": "0.1282094010897624311522511",
+          "E_11_exact_sum": "0.1282094010897624311522511",
+          "E_11_rel_err": "4.81641e-78",
+          "E_GS": "0.85352648777546124170367",
+          "Q4_M100": "72.6389194671",
+          "Q4_M200": "145.170939422",
+          "Q4_delta_over_100": "0.725320199549201",
+          "Q4_slope_4pref": "0.725317086685699",
+          "k0": "0.6532711870944031011143639",
+          "parseval_exact_minus_1": "3.37139e-78",
+          "parseval_trunc_M200_err": "1.53968e-10",
+          "w0": "0.9956206644400662357572436"
+        },
+        "c=10": {
+          "CLR_offset_exact": "0.01087548984803366747233758",
+          "E_11_HF": "2.364171454805544065769264",
+          "E_11_exact_sum": "2.364171454805544065769264",
+          "E_11_rel_err": "3.55448e-77",
+          "E_GS": "3.452339090558546945285298",
+          "Q4_M100": "1095.77319865",
+          "Q4_M200": "2183.95972429",
+          "Q4_delta_over_100": "10.8818652564073",
+          "Q4_slope_4pref": "10.88167635753",
+          "k0": "1.313837716492898323981324",
+          "parseval_exact_minus_1": "-4.27644e-77",
+          "parseval_trunc_M200_err": "2.30993e-9",
+          "w0": "0.9129960812157306602212994"
+        },
+        "c=50": {
+          "CLR_offset_exact": "0.02000433905961273513329113",
+          "E_11_HF": "4.21316136215460423219103",
+          "E_11_exact_sum": "4.21316136215460423219103",
+          "E_11_rel_err": "1.55359e-76",
+          "E_GS": "4.56292817496346066681614",
+          "Q4_M100": "1766.31197996",
+          "Q4_M200": "3515.18616895",
+          "Q4_delta_over_100": "17.4887418899226",
+          "Q4_slope_4pref": "17.4883406404428",
+          "k0": "1.510451617060847908776269",
+          "parseval_exact_minus_1": "-1.61772e-76",
+          "parseval_trunc_M200_err": "3.71238e-9",
+          "w0": "0.839965287523098118933671"
+        }
+      },
+      "sum_E_TG": "2*pi**2/L**2",
+      "sum_PL2_TG": "pi**2/L**2",
+      "sum_w_TG": "1",
+      "w0_TG": "8/pi**2",
+      "w0_TG_num": "0.8105694691387021715510357"
+    },
+    "1C_TG_selection_rule": {
+      "M2_TG_f_k_minus_k_at_0_pairs_checked": 40,
+      "N3_TG_CLR_I_at_0": "0 (identically)",
+      "algebraic_reason": "Exponents are -(I1+I2), -2*I1, -2*I2 in units of 2*pi/L; for half-int I1,I2 with I1+I2!=0, none can vanish.",
+      "all_zero": true
+    },
+    "1D_literature_identities": {
+      "TL_beta_eff_fig5_rho1_g0p5": 4.0,
+      "TL_beta_eff_symbolic": "2/(g*rho_0)",
+      "osc_1611_02900": {
+        "r=0.1": {
+          "beta_eq14": "2.94793928093038",
+          "beta_prime_eq25": "2.64999464543472",
+          "n_from_eq25_err": "1.64722e-83",
+          "n_minus_err": "0.0",
+          "q_sum_err": "1.05422e-81"
+        },
+        "r=0.3": {
+          "beta_eq14": "1.76908378496284",
+          "beta_prime_eq25": "1.55825288913782",
+          "n_from_eq25_err": "1.31777e-82",
+          "n_minus_err": "1.31777e-82",
+          "q_sum_err": "0.0"
+        },
+        "r=1.0": {
+          "beta_eq14": "0.48616641178199",
+          "beta_prime_eq25": "0.447660869993842",
+          "n_from_eq25_err": "2.10844e-81",
+          "n_minus_err": "4.21688e-81",
+          "q_sum_err": "2.10844e-81"
+        }
+      }
+    }
+  },
+  "precision_dps": 80,
+  "theorem": "Theorem 1"
+}

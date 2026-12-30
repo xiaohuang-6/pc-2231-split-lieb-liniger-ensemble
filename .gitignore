@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.o
+split_ll_ed
+split_ll_bethe
+*.pdf
+*.tex
+*.aux
+*.log

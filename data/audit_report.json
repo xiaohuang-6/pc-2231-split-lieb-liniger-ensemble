@@ -1,0 +1,204 @@
+{
+  "checked_by_calculation": [
+    {
+      "computed": 0.0,
+      "flagged": false,
+      "id": "AUD-01",
+      "note": "Exact identity for symmetric coherent splitting (psi_a |psi_0> = 0).",
+      "quantity": "Binomial sector weights sum=1, mean=N/2, var=N/4 for N=2..12",
+      "reference": 0.0,
+      "rel_or_abs_diff": 0.0,
+      "source": "arXiv:1410.5576v2 Eq. (12)",
+      "tolerance": 1e-14
+    },
+    {
+      "computed": {
+        "N=3": {
+          "abs_diff": 0.00033333333333335213,
+          "exact": 0.16666666666666666,
+          "visual_png": 0.167
+        },
+        "N=4": {
+          "abs_diff": 0.0005000000000000004,
+          "exact": 0.1875,
+          "visual_png": 0.188
+        },
+        "N=5": {
+          "abs_diff": 0.0,
+          "exact": 0.2,
+          "visual_png": 0.2
+        },
+        "N=6": {
+          "abs_diff": 0.00033333333333335213,
+          "exact": 0.20833333333333334,
+          "visual_png": 0.208
+        }
+      },
+      "flagged": false,
+      "id": "AUD-02",
+      "note": "Visual figure-readout precision ~0.002; matches exact diagonal sum rule.",
+      "quantity": "Diagonal peak C_LR^diag(0) = (1 - 1/N)/4 at n=N/L=1 for N=3..6",
+      "reference": {
+        "3": 0.167,
+        "4": 0.188,
+        "5": 0.2,
+        "6": 0.208
+      },
+      "rel_or_abs_diff": 0.0005000000000000004,
+      "source": "arXiv:1410.5576v2 Fig. 2(b), Fig. 3 (PNG inspected)",
+      "tolerance": 0.002
+    },
+    {
+      "computed": {
+        "beta_eq_cpp": 0.15362535152,
+        "beta_fit_CL_cpp": 0.16,
+        "ratio_cpp": 1.041494769039927
+      },
+      "flagged": true,
+      "id": "AUD-03",
+      "note": "Flags finite-I_max truncation / fitting-window sensitivity if >10%.",
+      "quantity": "Published beta/beta_eq ratio vs exact Bethe ansatz C++17 run",
+      "reference": {
+        "beta_eq_pub": 0.134,
+        "beta_fit_pub": 0.145,
+        "ratio_pub": 1.0820895522388059
+      },
+      "rel_or_abs_diff": 0.1464578471641791,
+      "source": "arXiv:1410.5576v2 p. 1 (N=3, c=50, c'=25, L=3)",
+      "tolerance": 0.15
+    },
+    {
+      "computed": 1.0,
+      "flagged": true,
+      "id": "AUD-04",
+      "note": "Convention discrepancy flagged: 1410.5576 sets c'=c/2 while 1712.08790 Sec. 5.9.3 sets g'=g (c'=c). Our study tests both explicitly.",
+      "quantity": "Post-split interaction ratio c'/c (0.5 vs 1.0)",
+      "reference": 0.5,
+      "rel_or_abs_diff": 0.5,
+      "source": "arXiv:1410.5576v2 Eq. (4) vs arXiv:1712.08790 Sec. 5.9.3-5.9.4",
+      "tolerance": 1e-12
+    },
+    {
+      "computed": 4.0,
+      "flagged": false,
+      "id": "AUD-05",
+      "note": "Matches exact small-k limit of -ln(tanh^2 r_s)/omega_k verified in Theorem 1D.",
+      "quantity": "TL effective inverse temperature beta_eff = 2/(rho_0 g) at rho_0=1, g=0.5",
+      "reference": 4.0,
+      "rel_or_abs_diff": 0.0,
+      "source": "arXiv:1712.08790 Eq. (292), Fig. 5-6 (p. 87-88 PNG inspected)",
+      "tolerance": 1e-14
+    },
+    {
+      "computed": {
+        "beta_eq14": 0.4861664117819902,
+        "beta_prime_eq25": 0.4476608699938419,
+        "n_from_eq25": 1.3810978455418157
+      },
+      "flagged": false,
+      "id": "AUD-06",
+      "note": "Wait: also confirms beta'_- != beta (local thermal slope differs from nonlocal parity-projected slope).",
+      "quantity": "Two-oscillator EP <N_-> = sinh^2(r) reproduced by Eq. (25) beta'_- at r=1.0",
+      "reference": 1.3810978455418157,
+      "rel_or_abs_diff": 0.0,
+      "source": "arXiv:1611.02900v1 Eqs. (9), (14), (25) (p. 3, 5 PNG inspected)",
+      "tolerance": 1e-12
+    },
+    {
+      "computed": {
+        "CLR_offset_TG_L2": 0.023678816357662225,
+        "w0_TG": 0.8105694691387022
+      },
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Confirms #6747 revision-1 formula (1-w_0)/8 in exact N=2 TG continuum limit.",
+      "quantity": "N=2 TG continuum w_0 = 8/pi^2 and constant interference offset (1 - w_0)/8",
+      "reference": 0.023678816357662228,
+      "rel_or_abs_diff": 3.469446951953614e-18,
+      "source": "Theorem 1B / comparison with #6747 (I(x) = [sum w_m e^{-2i pi m x} + (1 - w_0)]/8)",
+      "tolerance": 1e-14
+    },
+    {
+      "computed": 4.2131613621546045,
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Exact continuum Parseval and energy sum rules certified to < 1e-70.",
+      "quantity": "Exact (1,1) sector energy sum rule E_11 = E_GS - c*dE_GS/dc",
+      "reference": 4.2131613621546045,
+      "rel_or_abs_diff": 1.55359e-76,
+      "source": "Theorem 1B (80-dps Arb/mpmath Hellmann-Feynman check at N=2, c=50, L=2)",
+      "tolerance": 1e-60
+    },
+    {
+      "computed": {
+        "TG_abs_CLR_I_0": 7.48901758932e-05,
+        "c50_abs_CLR_I_0": 0.00227426253648
+      },
+      "flagged": true,
+      "id": "AUD-09",
+      "note": "Explains visually vanishing green dashed curve at x=0 in 1410.5576 Fig. 3; TG vanishes identically in full continuum (residual <2e-4 at I_max=4 intermediate sum) while c=50 carries small finite-1/c residual.",
+      "quantity": "N=3 inversion coherence C_LR^I(0): TG exact zero vs finite c=50",
+      "reference": 0.0,
+      "rel_or_abs_diff": 0.00227426253648,
+      "source": "arXiv:1410.5576v2 Fig. 3 (green dashed curve at x=0, PNG inspected)",
+      "tolerance": 0.0002
+    },
+    {
+      "computed": 0.0332106253031,
+      "flagged": true,
+      "id": "AUD-10",
+      "note": "Quantifies finite-I_max basis truncation error independently in each particle-number sector.",
+      "quantity": "Max |p_M(cutoff) - 2^{-N} C(N,M)| across ground-state benchmarks",
+      "reference": 0.0,
+      "rel_or_abs_diff": 0.0332106253031,
+      "source": "Exact C++17 Bethe ansatz overlap completeness check",
+      "tolerance": 0.01
+    }
+  ],
+  "checked_by_calculation_count": 10,
+  "flagged_count": 4,
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "scope": "Card source; Sec. 5.9 (pp. 79-90) and Sec. 6 PNGs visually inspected; Eq. (294) BAE dimensions checked (2/L factor matches 1410.5576 Eq. 2 divided by L).",
+      "source": "arXiv:1712.08790 (J. Phys. B 51, 112001, 2018)"
+    },
+    {
+      "id": "MAN-02",
+      "scope": "Foundational split Lieb-Liniger EP calculation for N=3..6 at n=1, c=50, c'=25; Figs. 1-3 and Methods PNGs inspected.",
+      "source": "arXiv:1410.5576v2 (Nature Physics 11, 1050-1056, 2015)"
+    },
+    {
+      "id": "MAN-03",
+      "scope": "Two-boson harmonic-well split EP and nonlocal GGE; pp. 1-6 PNGs inspected (Eqs. 9, 14, 20-26, 27-30).",
+      "source": "arXiv:1611.02900v1 (Phys. Rev. E 95, 022129, 2017)"
+    },
+    {
+      "id": "MAN-04",
+      "scope": "Noncommutative GGE (NCGGE) framework with nonlocal conserved charges (Fukai, Nozawa, Kawahara, Ikeda); PDF text inspected.",
+      "source": "arXiv:2003.00022 (Phys. Rev. Research 2, 033403, 2020)"
+    },
+    {
+      "id": "MAN-05",
+      "scope": "EHSM-derived non-Abelian GGE for 1D lattice free fermions / hardcore bosons (Chen & Lian); p. 1 PNG inspected.",
+      "source": "arXiv:2402.00939v2 (Phys. Rev. Lett. 135, 5 Dec 2025, 10.1103/dn82-y159)"
+    },
+    {
+      "id": "MAN-06",
+      "scope": "Prior accepted PC-2231 partial result (Qingyun Qian): N=2 two-mode reconstruction and boost family with offline seed state.",
+      "source": "OpenRSI-Foundation/physics-commons #6747 (accepted 2026-12-25)"
+    },
+    {
+      "id": "MAN-07",
+      "scope": "Prior accepted PC-2231 partial result (Feng-Yuan Kuang): N=2 three-mode reconstruction and N>=3 two noninteracting Fock-state calibration.",
+      "source": "OpenRSI-Foundation/physics-commons #6825 (accepted 2026-12-25)"
+    },
+    {
+      "id": "MAN-08",
+      "scope": "Unrelated problem citing 1712.08790 Eq. (146); checked during repo search to ensure zero missed PC-2231 challenges.",
+      "source": "OpenRSI-Foundation/physics-commons #7663 (challenge-partly-upheld, PC-2229)"
+    }
+  ],
+  "manual_reading_only_count": 8,
+  "problem": "PC-2231"
+}
